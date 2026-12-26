@@ -6,5 +6,8 @@
   "author": { "name": "Estiax", "email": "hello@estiax.com" },
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://github.com/haimkairy/estiax-plugin/blob/main/PRIVACY.md"
+  "repository": "https://github.com/estiax-ai/estiax-plugin",
+  "documentationUrl": "https://github.com/estiax-ai/estiax-plugin/blob/main/README.md",
+  "supportUrl": "https://github.com/estiax-ai/estiax-plugin/blob/main/README.md#support",
+  "privacyPolicyUrl": "https://github.com/estiax-ai/estiax-plugin/blob/main/PRIVACY.md"
 }
