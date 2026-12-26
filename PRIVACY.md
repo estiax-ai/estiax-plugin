@@ -71,6 +71,12 @@ About signing in:
   name and the addresses it may return to after a sign-in. It describes the
   app, not you.
 
+The sign-in page also puts one cookie in your browser. It holds a random value
+that ties the sign-in to the browser it was started in, so that it cannot be
+finished from another one. It holds nothing about you, and only the sign-in
+page uses it. It is removed when you finish or cancel the sign-in, and expires
+after 10 minutes otherwise. The service sets no other cookie.
+
 The service does not keep the commands it passes on, or what Claude looked up.
 Saved remotes are stored on the Estiax itself, not on the service. So is your
 WiFi password, which the Estiax never sends to the service.
@@ -87,6 +93,7 @@ WiFi password, which the Estiax never sends to the service.
 | Access tokens | One hour each. The app gets a new one by itself while the link lasts. |
 | The registration of the app that signed in | 90 days, renewed while the app keeps using its link. For an app that publishes these details itself, the service keeps a copy of them for up to seven days instead. |
 | A sign-in that is under way | 10 minutes. |
+| The sign-in cookie in your browser | Until you finish or cancel the sign-in, and 10 minutes at most. |
 | The hash of a sign-in code | The code works for 10 minutes. Its hash is deleted when the code is used, when a new code is next given out, or on a factory reset. |
 | The record of each Estiax: its id, the hash of its secret, its firmware version, when it first and last connected, and the hash of its network | Until you ask for it to be removed. It is not deleted automatically, and a factory reset does not delete it. The network hash is replaced each time the Estiax connects. |
 
