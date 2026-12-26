@@ -48,6 +48,10 @@ and installs nothing.
 not name a device. It is optional: requests without it are handled the same
 way.
 
+You can ask in your own language, and Claude answers in it. Saved remotes and
+buttons still get names in Latin letters, because the Estiax tells names apart
+only by those.
+
 Infrared is one-way, so Claude cannot see your device. It sends one command and
 then asks you what happened. A photo of the device's label, its screen or its
 remote often saves several questions.

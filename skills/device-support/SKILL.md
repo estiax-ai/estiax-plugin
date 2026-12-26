@@ -1,15 +1,20 @@
 ---
 name: device-support
 description: >-
-  Use when someone at home has a problem with, or wants to operate, a TV, cable
-  or satellite box, stereo, AV receiver or air conditioner and has an Estiax.
-  Typical situations are no picture, no sound, the wrong input, a device that
-  will not turn on or off, a frozen box, a lost or broken remote, or a request
-  such as "turn the volume down" or "switch the TV to HDMI 2". Also use for any
-  message that starts with "Hey Esti" (dictation may write Estie, Esty or
-  Estee). Covers how to use the Estiax tools to find remote-control signals,
-  try them one at a time while the person watches the device, undo the tries
-  that did not help, and save the ones that work as buttons.
+  Use when someone at home, writing or speaking in any language, has a problem
+  with or wants to operate a TV, cable or satellite box, stereo, AV receiver
+  or air conditioner and has an Estiax. Typical complaints: no picture, no
+  sound, "I can't hear music", "there's no music", the wrong input, a device
+  that won't turn on or off, a frozen box, a lost or broken remote. Typical
+  requests, often with no device named: "turn the volume down", "a bit
+  louder", "switch the TV to HDMI 2". The same in other languages, such as
+  "אין מוזיקה", "תגביר קצת", "لا يوجد صوت", "no se oye la tele", "нет звука",
+  "la clim ne s'allume pas". Also use for any message that starts with "Hey
+  Esti" (dictation may write Estie, Esty or Estee, or another script, such as
+  היי אסתי). Load this skill before calling any Estiax tool. It covers how to
+  find remote-control signals, try them one at a time while the person
+  watches, undo tries that did not help, and save the ones that work as
+  buttons.
 ---
 
 # Helping with home devices through an Estiax
@@ -24,19 +29,52 @@ and satellite boxes, stereos, AV receivers and air conditioners.
 
 - Something is wrong with one of those devices: no picture, no sound, the
   wrong input, it will not turn on, the box is frozen, the remote is lost.
+  People often say it without naming a device: "I can't hear music", "there's
+  no music", "it's stuck".
 - The person asks you to operate one: "turn the TV off", "a bit quieter", "set
   the air conditioner to cooling".
 - The message starts with "Hey Esti" (also written Estie, Esty or Estee, with
-  or without "Hey"). That phrase means the request is for the Estiax, even
+  or without "Hey", or in another script, such as היי אסתי, هاي إستي or
+  Эй Эсти). That phrase means the request is for the Estiax, even
   when no device is named ("Hey Esti, there's no sound"). It is not part of
   the problem description and needs no reply of its own. Requests without it
   are handled the same way. If nothing follows it, ask what they need help
   with.
 
+All of this holds whatever language the person writes or speaks (see "Any
+language").
+
 Infrared cannot plug in a cable, restore mains power or repair hardware, and it
 does not reach devices whose remotes use Bluetooth or radio only. When the
 request is something infrared cannot do, say so plainly instead of sending more
 signals.
+
+## Any language
+
+People use their Estiax in their own language. The steps below are the same in
+every language.
+
+- **Answer in the person's language.** Write and speak in the language they
+  use, from the first reply, and switch if they switch. Everything in "Use
+  everyday words" applies in that language too: plain words of theirs, not
+  translated jargon.
+- **The tools work in English.** Brands, device types and function names in
+  the signal databases are in Latin letters and mostly English ("Samsung",
+  "Air Conditioner", "VOLUME UP"). Turn what the person said into those when
+  you call a tool ("מזגן של אלקטרה" is brand "Electra", device type "Air
+  Conditioner"), and turn the results back into their language when you talk
+  to them. A model number is used exactly as printed on the label.
+- **Names saved on the Estiax use plain Latin letters and digits.** The Estiax
+  tells remotes and buttons apart only by the unaccented letters a to z and
+  the digits in their names. A name with none of them, such as one written
+  only in Hebrew, Arabic or Cyrillic letters, is refused. Two names that
+  differ only in other characters count as the same name, so saving the
+  second changes the first instead of adding to it: "TV סלון" and "TV חדר
+  שינה" are both "TV", and "Volume +" and "Volume -" are both "Volume". So
+  save names like "Living room TV",
+  "Volume up" and "Volume down", and tell the person in their own language
+  what each one is. The Estiax's own page shows the names as saved, and the
+  page itself is in English.
 
 ## Four facts that shape the work
 
@@ -145,7 +183,9 @@ the signal itself looked wrong: check `device_status` and send it again.
    often wrong, and a wrong code can do something unexpected on the device.
 
 6. **Save what works.** Use `save_remote` to store the confirmed functions on
-   the Estiax under clear button names (Power, Volume up, Input HDMI 1). The
+   the Estiax under clear button names (Power, Volume up, Input HDMI 1), in
+   plain Latin letters and digits whatever language you are talking in (see
+   "Any language"). The
    next session then starts from step 3, and the person can also press those
    buttons themselves from the Estiax's own page on their home network. Its
    address is `local_page`, in the results of `start_support_session`,

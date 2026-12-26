@@ -1,7 +1,7 @@
 {
   "name": "estiax",
   "displayName": "Estiax",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Troubleshoot and control TVs, cable and satellite boxes, stereos, AV receivers and air conditioners by infrared, through the Estiax device in your home.",
   "author": { "name": "Estiax", "email": "hello@estiax.com" },
   "license": "MIT",
