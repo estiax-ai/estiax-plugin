@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "estiax": {
+      "type": "http",
+      "url": "https://connect.estiax.com/mcp"
+    }
+  }
+}

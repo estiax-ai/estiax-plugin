@@ -1,0 +1,156 @@
+# Estiax
+
+Estiax is a small device for your home with an infrared LED, the same kind of
+light a remote control uses. This plugin lets Claude operate it as a universal
+remote, so Claude can troubleshoot and control your TV, cable or satellite box,
+stereo, AV receiver or air conditioner while you watch the device and say what
+happened.
+
+Claude asks which device is misbehaving, works out its brand and model, looks
+up remote-control signals for it, and tries them one at a time. It saves the
+ones that work as buttons on your Estiax, and walks through the usual problems:
+no picture, no sound, the wrong input, a device that will not turn on.
+
+You need an Estiax to use this plugin. Without one, the tools have nothing to
+talk to.
+
+## What is in the plugin
+
+- A connector to the Estiax service at `https://connect.estiax.com/mcp`, which
+  passes Claude's commands to your Estiax.
+- A skill, `device-support`, that tells Claude when to use the Estiax and how
+  to troubleshoot with it.
+
+The plugin has no hooks, scripts or programs. It runs nothing on your computer
+and installs nothing.
+
+## Use it
+
+1. Power your Estiax. A new one opens a WiFi network named `Estiax-XXXX`. Join
+   that network with your phone, pick your home WiFi on the page that opens,
+   and type its password. Then put the Estiax within about a metre of the
+   device you want to control, with its LED pointing at the front of that
+   device.
+2. Install the plugin, then connect the Estiax connector it lists. A sign-in
+   page opens.
+3. On the sign-in page, press **Connect**, then press the button on your Estiax
+   once when its light blinks. If the page cannot find your Estiax (you are on
+   mobile data or a VPN), type the eight-character code your Estiax shows on
+   its own page instead.
+4. Ask Claude for help. For example:
+   - "Hey Esti, my stereo has no sound. Can you help?"
+   - "The TV says No signal after I used the games console."
+   - "Turn the living-room TV down a bit and switch it to HDMI 2."
+   - "Set the bedroom air conditioner to cooling."
+
+"Hey Esti" tells Claude that the request is for your Estiax, even when you do
+not name a device. It is optional: requests without it are handled the same
+way.
+
+Infrared is one-way, so Claude cannot see your device. It sends one command and
+then asks you what happened. A photo of the device's label, its screen or its
+remote often saves several questions.
+
+When Claude finishes, it gives you a link like `http://estiax-xxxx.local`. That
+is your Estiax's own page, with a button for each command Claude saved. It
+opens from a phone or computer on your home WiFi.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `start_support_session` | Returns the troubleshooting guide, whether your Estiax is online, and its saved remotes |
+| `device_status` | Reports whether your Estiax is connected, its firmware version, WiFi signal and uptime |
+| `find_ir_codes` | Looks up remote-control signals for a brand, device type and model |
+| `get_ir_code_set` | Lists every command in one set of signals |
+| `send_ir` | Makes your Estiax send one command |
+| `send_raw_ir` | Makes your Estiax send a signal given as raw timings |
+| `save_remote` | Saves working commands as named buttons on your Estiax |
+| `list_remotes` | Lists the saved remotes and their buttons |
+| `press_button` | Sends a saved button |
+| `delete_remote` | Deletes a saved remote |
+
+## Data
+
+The plugin itself sends nothing. Data leaves Claude only when Claude calls one
+of the tools above, and it goes to the Estiax service at `connect.estiax.com`.
+
+**What a tool call sends to the Estiax service**
+
+- The brand, device type and model Claude is looking up.
+- The command to send: which signal, and how many times.
+- The names you and Claude give to saved remotes and buttons.
+- An access token from the sign-in, which is tied to one Estiax.
+
+Your conversation and the photos or files you share with Claude are not sent to
+the Estiax service. It receives only the values listed here.
+
+**What the Estiax service sends back to Claude**
+
+- The signals it found, and whether your Estiax sent the one Claude asked for.
+- The saved remotes on your Estiax and their button names.
+- The state of your Estiax: whether it is online, its id (its network hardware
+  address), firmware version, WiFi signal strength, uptime, free memory, its
+  address on your home network, and the link to its own page.
+
+**What the Estiax service keeps**
+
+- For each Estiax: its id (its network hardware address), a hash of its secret,
+  its firmware version, and when it first and last connected.
+- A salted hash of the network each Estiax is on, so the sign-in page can offer
+  the Estiax that is on your network. The network address itself is not kept.
+- The record that links your Claude connection to your Estiax.
+- The internet address that sign-in tries come from, with a count of the tries
+  that failed or were not confirmed, to slow down guessing.
+
+There are no accounts, so the service has no name, email address or password
+for you. Saved remotes are stored on the Estiax itself.
+
+**Where else data goes**
+
+- The service passes each command to your Estiax over a connection the Estiax
+  opens to it.
+- To look up signals, the service reads two public databases through the
+  jsDelivr CDN. Those requests come from the service, not from you, and name
+  only the signal files being read: a brand, a device type and sometimes a
+  model.
+- The service runs on Cloudflare, with Cloudflare's request logging switched
+  on.
+
+To stop Claude reaching your Estiax, disconnect the connector in Claude. To make
+the service drop every link to your Estiax, factory-reset it by holding its
+button for 10 seconds. A factory reset also removes its saved remotes and WiFi
+details.
+
+## If something does not work
+
+- **Claude says your Estiax is offline.** Check that it is plugged in. A dim
+  green light means it is ready. Purple means it is waiting to be set up on
+  WiFi, blue that it is joining WiFi, and yellow that it cannot reach the
+  Estiax service.
+- **The device does not react.** Move the Estiax closer, within about a metre,
+  and point its LED at the front of the device. Make sure nothing is in
+  between.
+- **The sign-in page does not find your Estiax.** Use the eight-character code
+  from your Estiax's own page. A code works once and lasts 10 minutes.
+- **A device has no infrared remote.** Devices controlled only by Bluetooth,
+  radio or an app cannot be reached.
+
+## Support
+
+For help with the plugin or your Estiax, email hello@estiax.com.
+
+## Where the remote signals come from
+
+The Estiax service looks up signals in two public databases:
+
+- [irdb](https://github.com/probonopd/irdb). Contains/accesses irdb by Simon
+  Peter and contributors, used under permission. For licensing details and for
+  information on how to contribute to the database, see
+  https://github.com/probonopd/irdb.
+- [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB), released under CC0.
+
+## Privacy and license
+
+The privacy policy is in [PRIVACY.md](PRIVACY.md). The plugin is released under
+the MIT License; see [LICENSE](LICENSE).
