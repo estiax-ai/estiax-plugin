@@ -19,7 +19,8 @@ talk to.
 - A connector to the Estiax service at `https://connect.estiax.com/mcp`, which
   passes Claude's commands to your Estiax.
 - A skill, `device-support`, that tells Claude when to use the Estiax and how
-  to troubleshoot with it.
+  to troubleshoot with it. The troubleshooting steps are in the skill. The
+  Estiax service returns facts about your Estiax, not instructions.
 
 The plugin has no hooks, scripts or programs. It runs nothing on your computer
 and installs nothing.
@@ -59,7 +60,7 @@ opens from a phone or computer on your home WiFi.
 
 | Tool | What it does |
 |---|---|
-| `start_support_session` | Returns the troubleshooting guide, whether your Estiax is online, and its saved remotes |
+| `start_support_session` | Reports whether your Estiax is online, its saved remotes, and the link to its own page |
 | `device_status` | Reports whether your Estiax is connected, its firmware version, WiFi signal and uptime |
 | `find_ir_codes` | Looks up remote-control signals for a brand, device type and model |
 | `get_ir_code_set` | Lists every command in one set of signals |
