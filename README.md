@@ -163,11 +163,10 @@ shows it.
 
 The Estiax service looks up signals in two public databases:
 
-- irdb. Contains/accesses irdb by Simon Peter and contributors, used under
-  permission. For licensing details and for information on how to contribute
-  to the database, see
-  [https://github.com/probonopd/irdb](https://github.com/probonopd/irdb).
-- [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB), released under CC0.
+- irdb, by Simon Peter and contributors, used under permission.
+- Flipper-IRDB, released under CC0.
+
+The full credits are on the Estiax home page.
 
 ## Privacy and license
 
