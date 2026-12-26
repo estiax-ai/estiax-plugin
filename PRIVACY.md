@@ -3,8 +3,8 @@
 Effective 26 December 2026.
 
 This policy covers the Estiax plugin for Claude and the Estiax service it
-connects to, at `connect.estiax.com`. The service passes commands from Claude
-to the Estiax device in your home.
+connects to. The service passes commands from Claude to the Estiax device in
+your home.
 
 ## In short
 
@@ -150,8 +150,9 @@ in, and to keep other people from linking to an Estiax that is not theirs.
   its saved remotes and WiFi details, and makes the service drop every link
   between an assistant and that Estiax.
 - **Ask for removal.** To have the service's record of your Estiax removed, or
-  to ask what it holds, email hello@estiax.com. Give the name your Estiax
-  shows, such as `Estiax-1A2B`, so the right record can be found.
+  to ask what it holds, write to the support email on the Estiax website's
+  privacy page. Give the name your Estiax shows, such as "Estiax-1A2B", so
+  the right record can be found.
 
 ## Children
 
@@ -165,8 +166,9 @@ when it last changed, and the file's history on GitHub shows what changed.
 
 ## Contact
 
-Questions about this policy, and requests about your data: email
-hello@estiax.com.
+Questions about this policy, and requests about your data: write to the
+support email on the Estiax website's privacy page. The plugin's listing links
+to that page.
 
 If you write to that address, Estiax receives your email address and whatever
 you put in the message, and uses them to answer you.

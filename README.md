@@ -16,14 +16,14 @@ talk to.
 
 ## What is in the plugin
 
-- A connector to the Estiax service at `https://connect.estiax.com/mcp`, which
-  passes Claude's commands to your Estiax.
+- A connector to the Estiax service, which passes Claude's commands to your
+  Estiax.
 - A skill, `device-support`, that tells Claude when to use the Estiax and how
   to troubleshoot with it. The troubleshooting steps are in the skill. The
   Estiax service returns facts about your Estiax, not instructions.
 
-The plugin has no hooks, scripts or programs. It runs nothing on your computer
-and installs nothing.
+The plugin holds only text. It has no hooks and no programs, starts nothing on
+your computer and adds nothing to it.
 
 ## Use it
 
@@ -32,8 +32,8 @@ and installs nothing.
    and type its password. Then put the Estiax within about a metre of the
    device you want to control, with its LED pointing at the front of that
    device.
-2. Install the plugin, then connect the Estiax connector it lists. A sign-in
-   page opens.
+2. Add the plugin to Claude, then connect the Estiax connector it lists. A
+   sign-in page opens.
 3. On the sign-in page, press **Connect**, then press the button on your Estiax
    once when its light blinks. If the page cannot find your Estiax (you are on
    mobile data or a VPN), type the eight-character code your Estiax shows on
@@ -56,9 +56,9 @@ Infrared is one-way, so Claude cannot see your device. It sends one command and
 then asks you what happened. A photo of the device's label, its screen or its
 remote often saves several questions.
 
-When Claude finishes, it gives you a link like `http://estiax-xxxx.local`. That
-is your Estiax's own page, with a button for each command Claude saved. It
-opens from a phone or computer on your home WiFi.
+When Claude finishes, it gives you a link to your Estiax's own page, with a
+button for each command Claude saved. It opens from a phone or computer on
+your home WiFi.
 
 ## Tools
 
@@ -78,7 +78,7 @@ opens from a phone or computer on your home WiFi.
 ## Data
 
 The plugin itself sends nothing. Data leaves Claude only when Claude calls one
-of the tools above, and it goes to the Estiax service at `connect.estiax.com`.
+of the tools above, and it goes to the Estiax service.
 
 **What a tool call sends to the Estiax service**
 
@@ -118,7 +118,7 @@ The service does not keep the commands it passes on, or what Claude looked up.
 There are no accounts, so the service has no name, email address or password
 for you. Saved remotes are stored on the Estiax itself.
 
-[PRIVACY.md](PRIVACY.md) lists how long each thing is kept in full.
+[The privacy policy](PRIVACY.md) lists how long each thing is kept, in full.
 
 **Where else data goes**
 
@@ -155,19 +155,21 @@ details.
 
 ## Support
 
-For help with the plugin or your Estiax, email hello@estiax.com.
+For help with the plugin or your Estiax, write to the support email on the
+Estiax website. The plugin's listing links to the website's privacy page, which
+shows it.
 
 ## Where the remote signals come from
 
 The Estiax service looks up signals in two public databases:
 
-- [irdb](https://github.com/probonopd/irdb). Contains/accesses irdb by Simon
-  Peter and contributors, used under permission. For licensing details and for
-  information on how to contribute to the database, see
-  https://github.com/probonopd/irdb.
+- irdb. Contains/accesses irdb by Simon Peter and contributors, used under
+  permission. For licensing details and for information on how to contribute
+  to the database, see
+  [https://github.com/probonopd/irdb](https://github.com/probonopd/irdb).
 - [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB), released under CC0.
 
 ## Privacy and license
 
-The privacy policy is in [PRIVACY.md](PRIVACY.md). The plugin is released under
-the MIT License; see [LICENSE](LICENSE).
+The privacy policy is in [the privacy file](PRIVACY.md). The plugin is released
+under the MIT License; see [the license file](LICENSE).

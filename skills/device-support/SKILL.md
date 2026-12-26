@@ -229,15 +229,15 @@ the signal itself looked wrong: check `device_status` and send it again.
    an open menu). Then say what fixed it, what you saved on the Estiax, and
    anything that still needs a person (a cable, a mains switch, a repair).
 
-   End every session by giving the person the link to their Estiax's own
-   page, written out so they can tap it. It looks like
-   `http://estiax-xxxx.local`. Use the `local_page` value, never a made-up
-   one. Say in a sentence what it is for: a page with a button for each
-   command you saved, which they can use like a remote without asking you. It
-   opens only from a phone or computer on their home WiFi, so say that too,
-   and suggest saving it as a bookmark or on the home screen. Give the link
-   even when nothing was fixed. If no buttons are saved yet, say the page will
-   fill up once some are.
+   End every session by giving the person the link in `local_page`, written
+   out in full so they can tap it. It opens their Estiax's own page. Give
+   that value exactly as the tools returned it, never a made-up one. Say in a
+   sentence what it is for: a page with a button for each command you saved,
+   which they can use like a remote without asking you. It opens only from a
+   phone or computer on their home WiFi, so say that too, and suggest saving
+   it as a bookmark or on the home screen. Give the link even when nothing
+   was fixed. If no buttons are saved yet, say the page will fill up once
+   some are.
 
 When the person only wants a device operated ("turn the TV off") and a saved
 remote has the button, steps 3 and 8 are enough: press the button, ask what
@@ -409,9 +409,9 @@ The person writes: "Hey Esti, the TV has a picture but no sound."
    like:
 
    > The sound is back. Your receiver was set to CD, so I switched it to the
-   > TV. I saved a button for that. You can press it yourself at
-   > http://estiax-xxxx.local from a phone on your home WiFi, so it is worth
-   > bookmarking.
+   > TV. I saved a button for that. You can press it yourself on your
+   > Estiax's own page, from a phone on your home WiFi, so it is worth
+   > bookmarking. Here is the link:
 
-Use the real `local_page` value in place of the address above, never a made-up
-one.
+   Then give the link in `local_page`, written out in full and exactly as the
+   tools returned it, never a made-up one.
