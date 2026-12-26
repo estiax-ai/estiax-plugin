@@ -14,6 +14,8 @@ to the Estiax device in your home.
   Claude looks up to find them. It does not receive your conversation.
 - It keeps a small record about each Estiax, so that the right Estiax answers
   the right person.
+- Cloudflare, which hosts the service, keeps a log of each request for seven
+  days. How long everything else is kept is listed below.
 - Nothing is sold, and nothing is used for advertising.
 
 ## What the plugin sends
@@ -54,7 +56,7 @@ About each Estiax:
 - Its firmware version, and when it first and last connected.
 - A salted hash of the network it is on. The sign-in page uses this to offer
   the Estiax that is on the same network as you. The network address itself is
-  not kept.
+  not kept in the service's database.
 
 About signing in:
 
@@ -63,22 +65,69 @@ About signing in:
 - The code your Estiax shows for signing in, as a hash. A code lasts 10 minutes
   and works once.
 - The internet (IP) address that sign-in tries come from, with a count of the
-  tries that failed or were not confirmed. This slows down guessing.
+  tries that failed or were not confirmed. This slows down guessing. An address
+  is deleted after 30 days.
+- The registration of the app that signed in. For Claude that is the app's
+  name and the addresses it may return to after a sign-in. It describes the
+  app, not you.
 
 The service does not keep the commands it passes on, or what Claude looked up.
 Saved remotes are stored on the Estiax itself, not on the service. So is your
 WiFi password, which the Estiax never sends to the service.
 
+## How long it is kept
+
+| What | How long |
+|---|---|
+| The commands Claude sends, and what it looks up | Not kept by the service. They are passed on to your Estiax or to the signal databases. |
+| Cloudflare's log of each request | Seven days. |
+| Cloudflare's copy of a public signal file the service has read | Up to one day. The copy is kept by file, not by person. |
+| The IP address of sign-in tries, with its count | 30 days after the last try counted from that address. A cleanup runs every hour. |
+| The link between your Claude connection and your Estiax | 30 days from the sign-in. After that you sign in again. A factory reset removes it sooner. |
+| Access tokens | One hour each. The app gets a new one by itself while the link lasts. |
+| The registration of the app that signed in | 90 days, renewed while the app keeps using its link. For an app that publishes these details itself, the service keeps a copy of them for up to seven days instead. |
+| A sign-in that is under way | 10 minutes. |
+| The hash of a sign-in code | The code works for 10 minutes. Its hash is deleted when the code is used, when a new code is next given out, or on a factory reset. |
+| The record of each Estiax: its id, the hash of its secret, its firmware version, when it first and last connected, and the hash of its network | Until you ask for it to be removed. It is not deleted automatically, and a factory reset does not delete it. The network hash is replaced each time the Estiax connects. |
+
 ## Who else handles the data
 
-- **Cloudflare** hosts the service and its database, and logs the requests the
-  service receives.
+- **Cloudflare** hosts the service and its database, and keeps a log of each
+  request the service receives for seven days. A log entry holds the time, the
+  address requested on the service, the request's headers and the outcome. The
+  headers include the IP address the request came from, and Cloudflare adds
+  what it works out from that address, such as the country and city. A log
+  entry does not hold the content of the request, so it does not hold the
+  brand, model, command or names in a tool call. The access token is blanked
+  out.
+
+  Requests come from three places: the computer that sends Claude's tool
+  calls, your browser when you sign in, and your Estiax. For your Estiax the
+  log holds the IP address of your home network and the Estiax's id.
+
+  Cloudflare also keeps a copy of each public signal file the service reads,
+  for up to one day, so that the file need not be fetched again.
 - **jsDelivr.** To find remote-control signals, the service reads two public
   databases through the jsDelivr CDN. Those requests come from the service,
   not from you. They name only the signal files being read: a brand, a device
   type and sometimes a model.
 
 The data is not shared with anyone else, and it is not sold.
+
+## Reviewer access
+
+People who review the plugin for a directory can be given a reviewer code. It
+opens a simulated Estiax in place of a real one, which sends no infrared.
+
+- For a simulated Estiax the service itself holds the sample remotes and any
+  remotes the reviewer saves. It deletes them after about 30 minutes without
+  use.
+- A reviewer's link lasts seven days.
+- The service keeps one number: how many reviewer sign-ins were made that day.
+  It says nothing about who signed in, and it is replaced when a reviewer signs
+  in on a later day.
+- Cloudflare's request log covers these requests in the same way, for seven
+  days.
 
 ## What the data is used for
 
@@ -88,7 +137,8 @@ in, and to keep other people from linking to an Estiax that is not theirs.
 ## Your choices
 
 - **Disconnect.** Disconnecting the Estiax connector in Claude stops Claude
-  from reaching your Estiax.
+  from reaching your Estiax. The service's record of the link is deleted 30
+  days after the sign-in at the latest.
 - **Factory reset.** Holding the button on your Estiax for 10 seconds removes
   its saved remotes and WiFi details, and makes the service drop every link
   between an assistant and that Estiax.

@@ -97,15 +97,24 @@ the Estiax service. It receives only the values listed here.
 **What the Estiax service keeps**
 
 - For each Estiax: its id (its network hardware address), a hash of its secret,
-  its firmware version, and when it first and last connected.
+  its firmware version, and when it first and last connected. This is kept
+  until you ask for it to be removed.
 - A salted hash of the network each Estiax is on, so the sign-in page can offer
-  the Estiax that is on your network. The network address itself is not kept.
-- The record that links your Claude connection to your Estiax.
+  the Estiax that is on your network. The network address itself is not kept in
+  the service's database.
+- The record that links your Claude connection to your Estiax, for 30 days
+  from the sign-in. Access tokens last one hour each.
+- The registration of the app that signed in, for 90 days, renewed while the
+  app keeps using its link.
 - The internet address that sign-in tries come from, with a count of the tries
-  that failed or were not confirmed, to slow down guessing.
+  that failed or were not confirmed, to slow down guessing. An address is
+  deleted after 30 days.
 
+The service does not keep the commands it passes on, or what Claude looked up.
 There are no accounts, so the service has no name, email address or password
 for you. Saved remotes are stored on the Estiax itself.
+
+[PRIVACY.md](PRIVACY.md) lists how long each thing is kept in full.
 
 **Where else data goes**
 
@@ -115,8 +124,11 @@ for you. Saved remotes are stored on the Estiax itself.
   jsDelivr CDN. Those requests come from the service, not from you, and name
   only the signal files being read: a brand, a device type and sometimes a
   model.
-- The service runs on Cloudflare, with Cloudflare's request logging switched
-  on.
+- The service runs on Cloudflare, which keeps a log of each request for seven
+  days: the time, the address requested, the outcome and the request's headers,
+  which include the IP address the request came from. The log does not hold the
+  content of a tool call. Cloudflare also keeps a copy of each public signal
+  file the service reads, for up to one day.
 
 To stop Claude reaching your Estiax, disconnect the connector in Claude. To make
 the service drop every link to your Estiax, factory-reset it by holding its
