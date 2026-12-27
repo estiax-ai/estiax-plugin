@@ -27,11 +27,14 @@ your computer and adds nothing to it.
 
 ## Use it
 
-1. Power your Estiax. A new one opens a WiFi network named `Estiax-XXXX`. Join
-   that network with your phone, pick your home WiFi on the page that opens,
-   and type its password. Then put the Estiax within about a metre of the
-   device you want to control, with its LED pointing at the front of that
-   device.
+1. Power your Estiax. A new one opens a WiFi network named `Estiax`, the same
+   name on every Estiax, with no password. Join that network with your phone,
+   pick your home WiFi on the page that opens, and type its password. The page
+   may close by itself once your Estiax has joined your WiFi. If no phone joins
+   the `Estiax` network within five minutes it turns off, and the light blinks
+   purple slowly: unplug your Estiax and plug it in again to bring it back.
+   Then put the Estiax within about a metre of the device you want to control,
+   with its LED pointing at the front of that device.
 2. Add the plugin to Claude, then connect the Estiax connector it lists. A
    sign-in page opens.
 3. On the sign-in page, press **Connect**, then press the button on your Estiax

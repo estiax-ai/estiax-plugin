@@ -1,6 +1,6 @@
 # Estiax privacy policy
 
-Effective 26 December 2026.
+Effective 27 December 2026.
 
 This policy covers the Estiax plugin for Claude and the Estiax service it
 connects to. The service passes commands from Claude to the Estiax device in
@@ -77,6 +77,14 @@ finished from another one. It holds nothing about you, and only the sign-in
 page uses it. It is removed when you finish or cancel the sign-in, and expires
 after 10 minutes otherwise. The service sets no other cookie.
 
+The Estiax website has a button, "Open my remote control". When you press it
+and then press the button on your Estiax, your Estiax tells the service its
+address on your home network, and the service passes that address to the page,
+which shows it as a link. To pair the two, the service looks at the internet
+(IP) address each one comes from. It holds the home-network address in memory
+for one minute at most and stores neither address: not in its database, and not
+in a log of its own.
+
 The service does not keep the commands it passes on, or what Claude looked up.
 Saved remotes are stored on the Estiax itself, not on the service. So is your
 WiFi password, which the Estiax never sends to the service.
@@ -94,6 +102,7 @@ WiFi password, which the Estiax never sends to the service.
 | The registration of the app that signed in | 90 days, renewed while the app keeps using its link. For an app that publishes these details itself, the service keeps a copy of them for up to seven days instead. |
 | A sign-in that is under way | 10 minutes. |
 | The sign-in cookie in your browser | Until you finish or cancel the sign-in, and 10 minutes at most. |
+| The address your Estiax gives when you use "Open my remote control" | Not stored. The service holds it in memory until the page you pressed the button on has it, for one minute at most. |
 | The hash of a sign-in code | The code works for 10 minutes. Its hash is deleted when the code is used, when a new code is next given out, or on a factory reset. |
 | The record of each Estiax: its id, the hash of its secret, its firmware version, when it first and last connected, and the hash of its network | Until you ask for it to be removed. It is not deleted automatically, and a factory reset does not delete it. The network hash is replaced each time the Estiax connects. |
 
@@ -108,9 +117,10 @@ WiFi password, which the Estiax never sends to the service.
   brand, model, command or names in a tool call. The access token is blanked
   out.
 
-  Requests come from three places: the computer that sends Claude's tool
-  calls, your browser when you sign in, and your Estiax. For your Estiax the
-  log holds the IP address of your home network and the Estiax's id.
+  Requests come from four places: the computer that sends Claude's tool calls,
+  your browser when you sign in, your browser when you use "Open my remote
+  control" on the Estiax website, and your Estiax. For your Estiax the log
+  holds the IP address of your home network and the Estiax's id.
 
   Cloudflare also keeps a copy of each public signal file the service reads,
   for up to one day, so that the file need not be fetched again.
@@ -139,7 +149,8 @@ opens a simulated Estiax in place of a real one, which sends no infrared.
 ## What the data is used for
 
 Only to run the service: to pass commands to the right Estiax, to let you sign
-in, and to keep other people from linking to an Estiax that is not theirs.
+in, to show you the link to your Estiax's own page, and to keep other people
+from linking to an Estiax that is not theirs.
 
 ## Your choices
 
