@@ -73,6 +73,9 @@ About each Estiax:
 - A hash of the secret the Estiax uses to prove it is that device. The secret
   itself is not kept.
 - Its firmware version, and when it first and last connected.
+- How a firmware update is going, as your Estiax reports it: the version, the
+  progress, and whether it installs updates by itself. The service holds this
+  only while your Estiax is connected.
 - A salted hash of the network it is on. The sign-in page uses this to offer
   the Estiax that is on the same network as you. The network address itself is
   not kept in the service's database.
@@ -81,6 +84,8 @@ About each Estiax:
   returned to, and when it was linked. The service also remembers for a short
   time which links you removed there.
 - A hash of each pass it gave your Estiax for "Create a new remote".
+- A hash of each pass it gave the Support page of the Estiax website for your
+  Estiax.
 
 About signing in:
 
@@ -109,6 +114,16 @@ which shows it as a link. To pair the two, the service looks at the internet
 for one minute at most and stores neither address: not in its database, and not
 in a log of its own.
 
+The Estiax website also has a Support page, for updating your Estiax. It finds
+your Estiax the same way: you press "Find my Estiax" there and then the button
+on your Estiax. The service then also gives that page a pass for your Estiax.
+It works for 15 minutes and reaches only that Estiax. With it the page asks the
+service which firmware version your Estiax has and how an update is going, and
+it can tell your Estiax to update now, or to start or stop installing updates
+by itself. That choice is stored on your Estiax. Your Estiax downloads its
+updates from the service, and the Support page offers the same file for you to
+download. The service keeps no record of who downloaded it.
+
 The service does not keep the commands it passes on, or what Claude looked up.
 Saved remotes are stored on the Estiax itself, not on the service. So are your
 WiFi password, the PIN if you set one, and the list of browsers that opened the
@@ -129,6 +144,8 @@ Estiax's page. The Estiax never sends those three to the service.
 | The registration of the app that signed in | 90 days, renewed while the app keeps using its link. For an app that publishes these details itself, the service keeps a copy of them for up to seven days instead. |
 | A sign-in that is under way | 10 minutes. |
 | The sign-in cookie in your browser | Until you finish or cancel the sign-in, and 10 minutes at most. |
+| The hash of a pass for the Support page | The pass works for 15 minutes. Its hash is deleted when a later pass replaces it, or on a factory reset. |
+| How a firmware update is going | Held while your Estiax is connected. Each report replaces the one before. |
 | The address your Estiax gives when you use "My Estiax" | Not stored. The service holds it in memory until the page you pressed it on has it, for one minute at most. |
 | The hash of a sign-in code | The code works for 10 minutes. Its hash is deleted when the code is used, when a new code is next given out, or on a factory reset. |
 | The record of each Estiax: its id, the hash of its secret, its firmware version, when it first and last connected, and the hash of its network | Until you ask for it to be removed. It is not deleted automatically, and a factory reset does not delete it. The network hash is replaced each time the Estiax connects. |
@@ -141,8 +158,8 @@ Estiax's page. The Estiax never sends those three to the service.
   kept for seven days. An entry can include details of the request that failed.
 
   Requests come from five places: the computer that sends Claude's tool calls,
-  your browser when you sign in, your browser when you use "My Estiax" on
-  the Estiax website, your browser when you use "Create a new remote" on your
+  your browser when you sign in, your browser when you use "My Estiax" or the
+  Support page on the Estiax website, your browser when you use "Create a new remote" on your
   Estiax's own page, and your Estiax.
 
   Cloudflare also keeps a copy of each public signal file the service reads,
