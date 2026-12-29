@@ -1,6 +1,6 @@
 # Estiax privacy policy
 
-Effective 28 December 2026.
+Effective 29 December 2026.
 
 This policy covers the Estiax plugin for Claude and the Estiax service it
 connects to. The service passes commands from Claude to the Estiax device in
@@ -12,10 +12,13 @@ your home.
   for you.
 - The service receives the commands Claude sends to your Estiax, and what
   Claude looks up to find them. It does not receive your conversation.
+- If you create a remote yourself on your Estiax's own page, the service also
+  receives what you choose there.
 - It keeps a small record about each Estiax, so that the right Estiax answers
   the right person.
-- Cloudflare, which hosts the service, keeps a log of each request for seven
-  days. How long everything else is kept is listed below.
+- Cloudflare, which hosts the service, keeps a log of errors for seven days.
+  The log of each request is turned off. How long everything else is kept is
+  listed below.
 - Nothing is sold, and nothing is used for advertising.
 
 ## What the plugin sends
@@ -24,8 +27,8 @@ The plugin is a set of text files: the address of the Estiax service and
 instructions for Claude. It runs no program on your computer and sends nothing
 by itself.
 
-Data reaches the Estiax service only when Claude uses one of the Estiax tools.
-A tool call carries:
+Through the plugin, data reaches the Estiax service only when Claude uses one
+of the Estiax tools. A tool call carries:
 
 - The brand, device type and model Claude is looking up.
 - The command to send to your device: which signal, and how many times.
@@ -35,6 +38,22 @@ A tool call carries:
 Your conversation with Claude, and any photos or files you share in it, are not
 sent to the Estiax service. Anthropic handles your conversation under its own
 privacy policy.
+
+## What your Estiax's own page sends
+
+Your Estiax has its own page on your home network. "Create a new remote" on
+that page finds the signals for a device without Claude. While you use it, your
+browser contacts the Estiax service directly and sends:
+
+- The kind of device, the brand and the model you choose.
+- Which signals to try, and which of them worked.
+- The name you give the remote.
+- A pass that your Estiax gets from the service and gives to the page. It works
+  for 15 minutes and reaches only that Estiax.
+
+The service uses these to find the signals, have your Estiax send them and save
+the remote on your Estiax. It does not keep them, apart from a hash of the
+pass.
 
 ## What the service sends back to Claude
 
@@ -57,6 +76,11 @@ About each Estiax:
 - A salted hash of the network it is on. The sign-in page uses this to offer
   the Estiax that is on the same network as you. The network address itself is
   not kept in the service's database.
+- A list of the assistants linked to it, for "Connected devices" on your
+  Estiax's own page: the name each app gives itself, the website its sign-in
+  returned to, and when it was linked. The service also remembers for a short
+  time which links you removed there.
+- A hash of each pass it gave your Estiax for "Create a new remote".
 
 About signing in:
 
@@ -86,18 +110,21 @@ for one minute at most and stores neither address: not in its database, and not
 in a log of its own.
 
 The service does not keep the commands it passes on, or what Claude looked up.
-Saved remotes are stored on the Estiax itself, not on the service. So is your
-WiFi password, which the Estiax never sends to the service.
+Saved remotes are stored on the Estiax itself, not on the service. So are your
+WiFi password, the PIN if you set one, and the list of browsers that opened the
+Estiax's page. The Estiax never sends those three to the service.
 
 ## How long it is kept
 
 | What | How long |
 |---|---|
-| The commands Claude sends, and what it looks up | Not kept by the service. They are passed on to your Estiax or to the signal databases. |
-| Cloudflare's log of each request | Seven days. |
+| The commands Claude sends, what it looks up, and what you choose in "Create a new remote" | Not kept by the service. They are passed on to your Estiax or to the signal databases. |
+| Cloudflare's log of errors in the service | Seven days. |
 | Cloudflare's copy of a public signal file the service has read | Up to one day. The copy is kept by file, not by person. |
 | The IP address of sign-in tries, with its count | 30 days after the last try counted from that address. A cleanup runs every hour. |
 | The link between your Claude connection and your Estiax | 30 days from the sign-in. After that you sign in again. A factory reset removes it sooner. |
+| The list of linked assistants for your Estiax's own page | Until the list is next read, when links that have ended are left out, or until a factory reset. It is read when "Connected devices" is used on your Estiax's page. |
+| The hash of a pass for "Create a new remote" | The pass works for 15 minutes. Its hash is deleted when a later pass replaces it, when your Estiax's page is locked for everyone, or on a factory reset. |
 | Access tokens | One hour each. The app gets a new one by itself while the link lasts. |
 | The registration of the app that signed in | 90 days, renewed while the app keeps using its link. For an app that publishes these details itself, the service keeps a copy of them for up to seven days instead. |
 | A sign-in that is under way | 10 minutes. |
@@ -108,19 +135,15 @@ WiFi password, which the Estiax never sends to the service.
 
 ## Who else handles the data
 
-- **Cloudflare** hosts the service and its database, and keeps a log of each
-  request the service receives for seven days. A log entry holds the time, the
-  address requested on the service, the request's headers and the outcome. The
-  headers include the IP address the request came from, and Cloudflare adds
-  what it works out from that address, such as the country and city. A log
-  entry does not hold the content of the request, so it does not hold the
-  brand, model, command or names in a tool call. The access token is blanked
-  out.
+- **Cloudflare** hosts the service and its database, and carries every request
+  to it, so it handles the IP address each request comes from. Its log of each
+  request is turned off for the service. Errors in the service are logged and
+  kept for seven days. An entry can include details of the request that failed.
 
-  Requests come from four places: the computer that sends Claude's tool calls,
+  Requests come from five places: the computer that sends Claude's tool calls,
   your browser when you sign in, your browser when you use "My Estiax" on
-  the Estiax website, and your Estiax. For your Estiax the log
-  holds the IP address of your home network and the Estiax's id.
+  the Estiax website, your browser when you use "Create a new remote" on your
+  Estiax's own page, and your Estiax.
 
   Cloudflare also keeps a copy of each public signal file the service reads,
   for up to one day, so that the file need not be fetched again.
@@ -143,20 +166,25 @@ opens a simulated Estiax in place of a real one, which sends no infrared.
 - The service keeps one number: how many reviewer sign-ins were made that day.
   It says nothing about who signed in, and it is replaced when a reviewer signs
   in on a later day.
-- Cloudflare's request log covers these requests in the same way, for seven
+- Cloudflare's log of errors covers these requests in the same way, for seven
   days.
 
 ## What the data is used for
 
 Only to run the service: to pass commands to the right Estiax, to let you sign
-in, to show you the link to your Estiax's own page, and to keep other people
-from linking to an Estiax that is not theirs.
+in, to show you the link to your Estiax's own page, to let you create remotes
+and see the linked assistants on that page, and to keep other people from
+linking to an Estiax that is not theirs.
 
 ## Your choices
 
 - **Disconnect.** Disconnecting the Estiax connector in Claude stops Claude
   from reaching your Estiax. The service's record of the link is deleted 30
-  days after the sign-in at the latest.
+  days after the sign-in at the latest. The list for your Estiax's own page can
+  name the assistant until that list is next read.
+- **Remove an assistant.** "Connected devices" on your Estiax's own page lists
+  the linked assistants. "Remove" ends the link of one of them. It can take up
+  to a minute to work everywhere.
 - **Factory reset.** Holding the button on your Estiax for 10 seconds removes
   its saved remotes and WiFi details, and makes the service drop every link
   between an assistant and that Estiax.

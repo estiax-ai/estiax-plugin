@@ -105,8 +105,10 @@ Call `start_support_session` before any other Estiax tool. It returns:
 
 If the Estiax tools are not available, the person has not connected Estiax
 yet. Ask them to connect it where this app lists the plugin's connector. A
-sign-in page opens and asks them to press the button on their Estiax, or to
-type the eight-character code their Estiax shows on its own page.
+sign-in page opens and asks them to press the button on their Estiax. If that
+page cannot find their Estiax, it asks for an eight-character code instead. To
+see the code, they open their Estiax's own page on their home WiFi, press "Show
+code" and press the button on their Estiax.
 
 If the Estiax is offline, ask the person to check that it is plugged in and
 what colour its light is before going further. Dim green means ready. Purple
@@ -130,7 +132,7 @@ A simulated Estiax has no `local_page`, so there is no link to give at the end.
 | `get_ir_code_set` | See every function in one set, or check a function's exact name. |
 | `send_ir` | Send one command, named by set and function, or by protocol numbers for a code looked up elsewhere. |
 | `send_raw_ir` | Send a signal published as raw timings, when no set covers it. Prefer `send_ir`. |
-| `save_remote` | Store commands the person has seen work, as named buttons on the Estiax. |
+| `save_remote` | Store commands the person has seen work, as named buttons on the Estiax. By default it also adds the other functions of the same sets, untried, up to 60 buttons in all. Set `whole_code_sets` to false to save only the buttons you list. |
 | `delete_remote` | Remove a saved remote. Ask the person first. |
 
 A result of `signal: "emitted"` only means the Estiax sent a well-formed
@@ -155,7 +157,9 @@ the signal itself looked wrong: check `device_status` and send it again.
 3. **Check the Estiax and what is already saved.** `device_status` says
    whether it is online. `list_remotes` shows remotes saved in earlier
    sessions. If one already covers this device, use it with `press_button` and
-   skip to step 6.
+   skip to step 6. Some of its buttons may never have been tried on the device
+   (see step 6), so ask what happened after each one, and if one does nothing,
+   look for another signal for it.
 
 4. **Find candidate signals** with `find_ir_codes`. Give the brand to see its
    device types, then the device type, and the model when you know it, to see
@@ -185,7 +189,12 @@ the signal itself looked wrong: check `device_status` and send it again.
 6. **Save what works.** Use `save_remote` to store the confirmed functions on
    the Estiax under clear button names (Power, Volume up, Input HDMI 1), in
    plain Latin letters and digits whatever language you are talking in (see
-   "Any language"). The
+   "Any language"). List only functions the person has seen work. The tool then
+   adds the other functions of the sets they came from, so the remote on the
+   Estiax's page is more complete, and `added_from_code_sets` in the result says
+   how many. Those have not been tried on the device: tell the person that some
+   of the extra buttons may do nothing, and never say that they all work. If the
+   person wants only the buttons they tried, set `whole_code_sets` to false. The
    next session then starts from step 3, and the person can also press those
    buttons themselves from the Estiax's own page on their home network. Its
    address is `local_page`, in the results of `start_support_session`,
@@ -232,8 +241,9 @@ the signal itself looked wrong: check `device_status` and send it again.
    End every session by giving the person the link in `local_page`, written
    out in full so they can tap it. It opens their Estiax's own page. Give
    that value exactly as the tools returned it, never a made-up one. Say in a
-   sentence what it is for: a page with a button for each command you saved,
-   which they can use like a remote without asking you. It opens only from a
+   sentence what it is for: a page that shows their saved remotes, which they
+   can use without asking you. If extra buttons were added, say that those have
+   not been tried. It opens only from a
    phone or computer on their home WiFi, so say that too, and suggest saving
    it as a bookmark or on the home screen. Give the link even when nothing
    was fixed. If no buttons are saved yet, say the page will fill up once

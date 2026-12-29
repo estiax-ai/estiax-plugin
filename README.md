@@ -39,8 +39,9 @@ your computer and adds nothing to it.
    sign-in page opens.
 3. On the sign-in page, press **Connect**, then press the button on your Estiax
    once when its light blinks. If the page cannot find your Estiax (you are on
-   mobile data or a VPN), type the eight-character code your Estiax shows on
-   its own page instead.
+   mobile data or a VPN), use a code instead. On your home WiFi, open your
+   Estiax's own page, press **Show code** and press the button on your Estiax.
+   Then type the eight-character code on the sign-in page.
 4. Ask Claude for help. For example:
    - "Hey Esti, my stereo has no sound. Can you help?"
    - "The TV says No signal after I used the games console."
@@ -59,9 +60,11 @@ Infrared is one-way, so Claude cannot see your device. It sends one command and
 then asks you what happened. A photo of the device's label, its screen or its
 remote often saves several questions.
 
-When Claude finishes, it gives you a link to your Estiax's own page, with a
-button for each command Claude saved. It opens from a phone or computer on
-your home WiFi.
+When Claude finishes, it gives you a link to your Estiax's own page, which
+shows each saved remote as a remote control. It has the buttons that worked,
+and usually more buttons from the same set of signals, which have not been
+tried on your device. The page opens from a phone or computer on your home
+WiFi.
 
 ## Tools
 
@@ -73,7 +76,7 @@ your home WiFi.
 | `get_ir_code_set` | Lists every command in one set of signals |
 | `send_ir` | Makes your Estiax send one command |
 | `send_raw_ir` | Makes your Estiax send a signal given as raw timings |
-| `save_remote` | Saves working commands as named buttons on your Estiax |
+| `save_remote` | Saves commands as named buttons on your Estiax. Unless told not to, it also saves the other commands from the same sets of signals, untried, up to 60 buttons in all |
 | `list_remotes` | Lists the saved remotes and their buttons |
 | `press_button` | Sends a saved button |
 | `delete_remote` | Deletes a saved remote |
@@ -106,6 +109,9 @@ the Estiax service. It receives only the values listed here.
 - For each Estiax: its id (its network hardware address), a hash of its secret,
   its firmware version, and when it first and last connected. This is kept
   until you ask for it to be removed.
+- A list of the assistants linked to each Estiax, so its own page can show
+  them: the app's name, the website its sign-in returned to, and when it was
+  linked.
 - A salted hash of the network each Estiax is on, so the sign-in page can offer
   the Estiax that is on your network. The network address itself is not kept in
   the service's database.
@@ -125,17 +131,20 @@ for you. Saved remotes are stored on the Estiax itself.
 
 **Where else data goes**
 
+- "Create a new remote" on your Estiax's own page works without Claude. While
+  you use it, your browser sends the kind of device, brand, model, signals to
+  try and remote name straight to the Estiax service, which does not keep them.
 - The service passes each command to your Estiax over a connection the Estiax
   opens to it.
 - To look up signals, the service reads two public databases through the
   jsDelivr CDN. Those requests come from the service, not from you, and name
   only the signal files being read: a brand, a device type and sometimes a
   model.
-- The service runs on Cloudflare, which keeps a log of each request for seven
-  days: the time, the address requested, the outcome and the request's headers,
-  which include the IP address the request came from. The log does not hold the
-  content of a tool call. Cloudflare also keeps a copy of each public signal
-  file the service reads, for up to one day.
+- The service runs on Cloudflare, which carries every request and so handles
+  the IP address it comes from. Its log of each request is turned off. Errors
+  in the service are logged and kept for seven days, and an entry can include
+  details of the request that failed. Cloudflare also keeps a copy of each
+  public signal file the service reads, for up to one day.
 
 To stop Claude reaching your Estiax, disconnect the connector in Claude. To make
 the service drop every link to your Estiax, factory-reset it by holding its
@@ -151,8 +160,16 @@ details.
 - **The device does not react.** Move the Estiax closer, within about a metre,
   and point its LED at the front of the device. Make sure nothing is in
   between.
-- **The sign-in page does not find your Estiax.** Use the eight-character code
-  from your Estiax's own page. A code works once and lasts 10 minutes.
+- **The sign-in page does not find your Estiax.** Use a code: on your home
+  WiFi, open your Estiax's own page, press **Show code** and press the button on
+  your Estiax. A code works once and lasts 10 minutes.
+- **A saved button does nothing.** Claude also saves buttons that were not
+  tried on your device, and some may not work with it. Ask Claude to find
+  another signal for that button.
+- **You have a new router or WiFi password.** Hold the button on your Estiax
+  for 5 seconds, until the light blinks purple, and let go. That forgets only
+  the WiFi network. Holding it for 10 seconds is a factory reset, which also
+  erases your saved remotes. This needs firmware 0.6.11 or later.
 - **A device has no infrared remote.** Devices controlled only by Bluetooth,
   radio or an app cannot be reached.
 
