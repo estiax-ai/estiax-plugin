@@ -42,17 +42,18 @@ privacy policy.
 ## What your Estiax's own page sends
 
 Your Estiax has its own page on your home network. "Create a new remote" on
-that page finds the signals for a device without Claude. While you use it, your
-browser contacts the Estiax service directly and sends:
+that page finds the signals for a device without Claude, and "Add buttons" in a
+remote's settings adds signals to a remote you already have. While you use
+either, your browser contacts the Estiax service directly and sends:
 
 - The kind of device, the brand and the model you choose.
 - Which signals to try, and which of them worked.
-- The name you give the remote.
+- The name of the remote.
 - A pass that your Estiax gets from the service and gives to the page. It works
   for 15 minutes and reaches only that Estiax.
 
 The service uses these to find the signals, have your Estiax send them and save
-the remote on your Estiax. It does not keep them, apart from a hash of the
+the remote, or the added button, on your Estiax. It does not keep them, apart from a hash of the
 pass.
 
 ## What the service sends back to Claude
@@ -83,7 +84,7 @@ About each Estiax:
   Estiax's own page: the name each app gives itself, the website its sign-in
   returned to, and when it was linked. The service also remembers for a short
   time which links you removed there.
-- A hash of each pass it gave your Estiax for "Create a new remote".
+- A hash of each pass it gave your Estiax for "Create a new remote" and "Add buttons".
 - A hash of each pass it gave the Support page of the Estiax website for your
   Estiax.
 
@@ -133,13 +134,13 @@ Estiax's page. The Estiax never sends those three to the service.
 
 | What | How long |
 |---|---|
-| The commands Claude sends, what it looks up, and what you choose in "Create a new remote" | Not kept by the service. They are passed on to your Estiax or to the signal databases. |
+| The commands Claude sends, what it looks up, and what you choose in "Create a new remote" and "Add buttons" | Not kept by the service. They are passed on to your Estiax or to the signal databases. |
 | Cloudflare's log of errors in the service | Seven days. |
 | Cloudflare's copy of a public signal file the service has read | Up to one day. The copy is kept by file, not by person. |
 | The IP address of sign-in tries, with its count | 30 days after the last try counted from that address. A cleanup runs every hour. |
 | The link between your Claude connection and your Estiax | 30 days from the sign-in. After that you sign in again. A factory reset removes it sooner. |
 | The list of linked assistants for your Estiax's own page | Until the list is next read, when links that have ended are left out, or until a factory reset. It is read when "Connected devices" is used on your Estiax's page. |
-| The hash of a pass for "Create a new remote" | The pass works for 15 minutes. Its hash is deleted when a later pass replaces it, when your Estiax's page is locked for everyone, or on a factory reset. |
+| The hash of a pass for "Create a new remote" and "Add buttons" | The pass works for 15 minutes. Its hash is deleted when a later pass replaces it, when your Estiax's page is locked for everyone, or on a factory reset. |
 | Access tokens | One hour each. The app gets a new one by itself while the link lasts. |
 | The registration of the app that signed in | 90 days, renewed while the app keeps using its link. For an app that publishes these details itself, the service keeps a copy of them for up to seven days instead. |
 | A sign-in that is under way | 10 minutes. |
@@ -159,7 +160,7 @@ Estiax's page. The Estiax never sends those three to the service.
 
   Requests come from five places: the computer that sends Claude's tool calls,
   your browser when you sign in, your browser when you use "My Estiax" or the
-  Support page on the Estiax website, your browser when you use "Create a new remote" on your
+  Support page on the Estiax website, your browser when you use "Create a new remote" or "Add buttons" on your
   Estiax's own page, and your Estiax.
 
   Cloudflare also keeps a copy of each public signal file the service reads,
