@@ -59,8 +59,9 @@ pass.
 ## What the service sends back to Claude
 
 - The signals it found, and whether your Estiax sent the one Claude asked for.
-- The saved remotes on your Estiax and their button names, with any labels and
-  icon you gave them on your Estiax's page.
+- The saved remotes on your Estiax and their button names, with what you set
+  for them on your Estiax's page: labels, an icon, how buttons are drawn and
+  which are hidden.
 - The state of your Estiax: whether it is online, its id, firmware version,
   WiFi signal strength, uptime, free memory, its address on your home network,
   and the link to its own page.
